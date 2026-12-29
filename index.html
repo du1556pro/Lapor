@@ -1,67 +1,1669 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KTA TTA PIP Sektor Sampur</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #064e3b;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    /* Layar loading sementara sebelum Web App tampil */
-    .loader {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: #ecfdf5;
-      background: linear-gradient(135deg, #06281e 0%, #064e3b 50%, #022c22 100%);
-      z-index: 1;
-      transition: opacity 0.3s ease;
-    }
-    .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #34d399;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    iframe {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTA TTA PIP Sektor Sampur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 45%, #f0fdf4 100%);
+            background-attachment: fixed;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+        /* Tema Terang: Redupkan warna putih menjadi nuansa coklat krem lembut */
+        html:not(.dark) .card-shadow {
+            background-color: #f5ebe0 !important;
+            border-color: #d6c5b3 !important;
+        }
+        html:not(.dark) .bg-white,
+        html:not(.dark) .bg-white\/95,
+        html:not(.dark) .bg-white\/90,
+        html:not(.dark) .bg-white\/70 {
+            background-color: #f5ebe0 !important;
+        }
+        html:not(.dark) .bg-slate-50,
+        html:not(.dark) .bg-slate-50\/80 {
+            background-color: #ede0d4 !important;
+            border-color: #d6c5b3 !important;
+        }
+        html:not(.dark) input:not([type="file"]),
+        html:not(.dark) select,
+        html:not(.dark) textarea {
+            background-color: #faf3eb !important;
+            border-color: #ccb7a1 !important;
+            color: #3e2723 !important;
+        }
+        html:not(.dark) tbody tr {
+            border-bottom-color: #e2d5c7 !important;
+        }
+        html:not(.dark) tbody tr:hover {
+            background-color: #ede0d4 !important;
+        }
+        html:not(.dark) footer {
+            background-color: #efe5dc !important;
+            border-top-color: #d6c5b3 !important;
+            color: #5d4037 !important;
+        }
+        html:not(.dark) #formModal > div,
+        html:not(.dark) #deleteModal > div,
+        html:not(.dark) #loginModal > div {
+            background-color: #f5ebe0 !important;
+            border-color: #d6c5b3 !important;
+        }
+        html:not(.dark) #ringkasanTemuanTL {
+            background-color: #faf3eb !important;
+            border-color: #ccb7a1 !important;
+        }
+        /* Kartu Mobile di Tema Terang & Gelap */
+        html:not(.dark) .mobile-report-card {
+            background-color: #f5ebe0 !important;
+            border-color: #d6c5b3 !important;
+        }
+        html.dark .mobile-report-card {
+            background-color: rgba(15, 23, 42, 0.88) !important;
+            border-color: #334155 !important;
+        }
+        /* Tema Gelap (Dark Mode) */
+        html.dark body {
+            background: linear-gradient(135deg, #06281e 0%, #064e3b 50%, #022c22 100%);
+            color: #e2e8f0;
+        }
+        html.dark header {
+            background: linear-gradient(to right, #022c22, #065f46, #0f766e) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        html.dark .card-shadow {
+            background-color: rgba(15, 23, 42, 0.88) !important;
+            border-color: #334155 !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45) !important;
+        }
+        html.dark thead tr {
+            background: linear-gradient(to right, #1e293b, #1e1b4b, #0f172a) !important;
+            color: #e0e7ff !important;
+            border-bottom-color: #334155 !important;
+        }
+        html.dark tbody {
+            border-color: #1e293b !important;
+        }
+        html.dark tbody tr {
+            border-bottom: 1px solid #1e293b !important;
+        }
+        html.dark tbody tr:hover {
+            background-color: rgba(30, 41, 59, 0.65) !important;
+        }
+        html.dark .text-slate-800 { color: #f1f5f9 !important; }
+        html.dark .text-slate-700 { color: #cbd5e1 !important; }
+        html.dark .text-slate-600 { color: #94a3b8 !important; }
+        html.dark .text-slate-500 { color: #94a3b8 !important; }
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/80 {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #64748b !important;
+        }
+        /* Serasikan Modal & Seksi Form di Mode Gelap */
+        html.dark #formModal > div,
+        html.dark #deleteModal > div {
+            background-color: #0f172a !important;
+            border: 1px solid #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark #formModal .bg-blue-800 {
+            background: linear-gradient(to right, #1e3a8a, #1e1b4b) !important;
+            border-bottom: 1px solid #334155 !important;
+        }
+        html.dark #sectionTemuan {
+            background-color: rgba(30, 58, 138, 0.22) !important;
+            border-color: rgba(59, 130, 246, 0.35) !important;
+        }
+        html.dark #sectionTemuan h4 {
+            color: #93c5fd !important;
+        }
+        html.dark #sectionTindakLanjut {
+            background-color: rgba(6, 78, 59, 0.22) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        html.dark #sectionTindakLanjut h4 {
+            color: #6ee7b7 !important;
+        }
+        html.dark #ringkasanTemuanTL {
+            background-color: rgba(15, 23, 42, 0.85) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark #ringkasanTemuanTL .text-emerald-800 {
+            color: #6ee7b7 !important;
+        }
+        /* Serasikan Badge & Tombol Aksi di Mode Gelap */
+        html.dark .bg-emerald-50 {
+            background-color: rgba(16, 185, 129, 0.16) !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+            color: #6ee7b7 !important;
+        }
+        html.dark .bg-emerald-50:hover {
+            background-color: rgba(16, 185, 129, 0.28) !important;
+        }
+        html.dark .bg-red-50 {
+            background-color: rgba(244, 63, 94, 0.16) !important;
+            border-color: rgba(244, 63, 94, 0.4) !important;
+            color: #fda4af !important;
+        }
+        html.dark .bg-red-50:hover {
+            background-color: rgba(244, 63, 94, 0.28) !important;
+        }
+        html.dark .bg-orange-100 {
+            background-color: rgba(249, 115, 22, 0.2) !important;
+            border-color: rgba(249, 115, 22, 0.4) !important;
+            color: #fdba74 !important;
+        }
+        html.dark .bg-purple-100 {
+            background-color: rgba(168, 85, 247, 0.2) !important;
+            border-color: rgba(168, 85, 247, 0.4) !important;
+            color: #d8b4fe !important;
+        }
+        html.dark .bg-slate-100 {
+            background-color: #1e293b !important;
+            color: #cbd5e1 !important;
+        }
+        html.dark .bg-slate-100:hover {
+            background-color: #334155 !important;
+        }
+        html.dark .border-slate-200 {
+            border-color: #334155 !important;
+        }
+        html.dark .text-blue-600 {
+            color: #60a5fa !important;
+        }
+        html.dark .text-red-600 {
+            color: #fb7185 !important;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        html.dark footer {
+            background-color: rgba(15, 23, 42, 0.8) !important;
+            border-top-color: #334155 !important;
+            color: #94a3b8 !important;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Styling khusus untuk cetak (Print / PDF) */
+        @media print {
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .card-shadow {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 11px;
+            }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                padding: 6px !important;
+            }
+            img.eviden-thumb {
+                max-width: 90px !important;
+                max-height: 90px !important;
+                object-fit: cover;
+            }
+            @page {
+                size: landscape;
+                margin: 12mm;
+            }
+        }
+        .print-only {
+            display: none;
+        }
+    </style>
 </head>
-<body>
-  <div id="loader" class="loader">
-    <div class="spinner"></div>
-    <p style="font-size: 13px; font-weight: 500;">Memuat KTA TTA PIP Sektor Sampur...</p>
-  </div>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbxWo1EBJlxNSZZEL1CvlRVOCL4MB_7O6ODlCw80iAUfMqlGuyNjaEmMyTFzd-o3Lxdd/exec"
-    allow="camera; microphone; fullscreen"
-    onload="document.getElementById('loader').style.display='none';">
-  </iframe>
+    <!-- Navbar / Header -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-cyan-600 text-white shadow-lg shadow-indigo-900/20 no-print sticky top-0 z-30 border-b border-white/15">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="handleLogoClick()" id="logoLoginBtn" title="Klik untuk Login Admin" class="shrink-0 bg-white/20 hover:bg-white/30 active:scale-95 backdrop-blur-md p-2 sm:p-2.5 rounded-xl shadow-inner border border-white/30 transition-all cursor-pointer relative group">
+                    <i class="fa-solid fa-shield-halved text-base sm:text-lg text-white"></i>
+                    <span id="adminStatusDot" class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-indigo-700" title="Admin Aktif"></span>
+                </button>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight leading-snug text-white drop-shadow-sm truncate">KTA TTA PIP Sektor Sampur</h1>
+                    <p class="text-[10px] sm:text-[11px] text-cyan-100 font-medium leading-tight">Monitoring Temuan & Tindak Lanjut</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
+                <button id="logoutBtn" onclick="logoutAdmin()" title="Logout Admin" class="hidden bg-rose-500/80 hover:bg-rose-500 text-white text-xs font-semibold px-2.5 sm:px-3 py-1.5 sm:py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 border border-white/25 shadow-sm">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <button id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Mode Terang / Gelap" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-xs font-semibold px-2.5 sm:px-3 py-1.5 sm:py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 border border-white/25 shadow-sm">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    <span id="themeLabel" class="hidden sm:inline">Gelap</span>
+                </button>
+                <button onclick="openModal()" class="flex-1 sm:flex-none bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-xl shadow-md shadow-teal-900/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-1.5 border border-white/20 whitespace-nowrap">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tambah Laporan</span>
+                </button>
+                <button id="printBtn" onclick="cetakLaporan()" class="hidden flex-1 sm:flex-none bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-xs font-semibold px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 border border-white/25 shadow-sm whitespace-nowrap">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Cetak / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5">
+
+        <!-- Header Khusus Cetak (Print View) -->
+        <div class="print-only mb-4 text-center border-b-2 border-slate-800 pb-3">
+            <h2 class="text-lg font-bold uppercase tracking-wide">KTA TTA PIP SEKTOR SAMPUR</h2>
+            <p class="text-xs font-semibold mt-0.5" id="printPeriodTitle">PERIODE: -</p>
+        </div>
+
+        <!-- Filter & Ringkasan -->
+        <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-md shadow-indigo-100/60 border border-indigo-100/80 px-3 sm:px-4 py-3 sm:py-3.5 mb-3.5 sm:mb-4 no-print card-shadow">
+            <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3">
+                <!-- Filter Bulan, PJP & Status Tindak Lanjut -->
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
+                    <select id="filterBulan" onchange="renderTable()" title="Filter Bulan" class="w-full sm:w-auto bg-slate-50/80 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 px-2.5 sm:px-3 py-2 transition">
+                        <option value="ALL">Semua Bulan</option>
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                    <select id="filterTahun" onchange="renderTable()" title="Filter Tahun" class="hidden bg-slate-50/80 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 px-3 py-2 transition">
+                        <!-- Diisi otomatis via JS -->
+                    </select>
+                    <select id="filterPJP" onchange="renderTable()" title="Filter Nama PJP" class="w-full sm:w-auto bg-slate-50/80 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 px-2.5 sm:px-3 py-2 transition">
+                        <option value="ALL">Semua PJP</option>
+                        <!-- Diisi otomatis via JS -->
+                    </select>
+                    <select id="filterStatusTL" onchange="renderTable()" title="Filter Status Tindak Lanjut" class="col-span-2 sm:col-span-1 w-full sm:w-auto bg-slate-50/80 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 px-2.5 sm:px-3 py-2 transition">
+                        <option value="ALL">Semua Status</option>
+                        <option value="SUDAH">Sudah Ditindaklanjuti</option>
+                        <option value="BELUM">Belum Ditindaklanjuti</option>
+                    </select>
+                    <div class="relative col-span-2 sm:col-span-1 flex-grow sm:flex-grow-0">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="searchInput" oninput="renderTable()" placeholder="Cari No. PIP, temuan, pelapor..." class="bg-slate-50/80 border border-slate-200 text-slate-800 text-xs rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 pl-8 pr-3 py-2 w-full sm:w-56 transition">
+                    </div>
+                </div>
+
+                <!-- Statistik Mini -->
+                <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs w-full md:w-auto border-t md:border-t-0 pt-2.5 md:pt-0 border-slate-200/70">
+                    <div class="flex items-center justify-center gap-1 bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-2 sm:px-3.5 py-1.5 rounded-full font-semibold shadow-sm shadow-indigo-200 whitespace-nowrap">
+                        <i class="fa-solid fa-layer-group text-[10px]"></i>
+                        <span>Total: <strong id="statTotal">0</strong></span>
+                    </div>
+                    <div class="flex items-center justify-center gap-1 bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-2 sm:px-3.5 py-1.5 rounded-full font-semibold shadow-sm shadow-emerald-200 whitespace-nowrap">
+                        <i class="fa-solid fa-circle-check text-[10px]"></i>
+                        <span>Selesai: <strong id="statSelesai">0</strong></span>
+                    </div>
+                    <div class="flex items-center justify-center gap-1 bg-gradient-to-r from-rose-500 to-amber-500 text-white px-2 sm:px-3.5 py-1.5 rounded-full font-semibold shadow-sm shadow-rose-200 whitespace-nowrap">
+                        <i class="fa-solid fa-clock text-[10px]"></i>
+                        <span>Proses: <strong id="statProses">0</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel Laporan -->
+        <div class="bg-white/95 rounded-2xl shadow-lg shadow-indigo-100/60 border border-indigo-100/80 overflow-hidden card-shadow">
+            <!-- Tampilan Tabel (Desktop & Tablet >= md) -->
+            <div class="hidden md:block overflow-x-auto" style="-webkit-overflow-scrolling: touch;">
+                <table class="w-full table-auto text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-indigo-50 via-blue-50 to-cyan-50 text-indigo-900 text-[11px] uppercase tracking-wider border-b border-indigo-100">
+                            <th class="py-3 px-2 text-center whitespace-nowrap font-bold">No</th>
+                            <th class="py-3 px-2.5 whitespace-nowrap font-bold">Tanggal</th>
+                            <th class="py-3 px-2.5 whitespace-nowrap font-bold">Nama PJP</th>
+                            <th class="py-3 px-2.5 whitespace-nowrap font-bold">No. PIP</th>
+                            <th class="py-3 px-2 text-center whitespace-nowrap font-bold">Jenis</th>
+                            <th class="py-3 px-3 w-full font-bold">Temuan</th>
+                            <th class="py-3 px-2 text-center whitespace-nowrap font-bold">Eviden</th>
+                            <th class="py-3 px-2.5 whitespace-nowrap font-bold">Pelapor</th>
+                            <th class="py-3 px-2.5 text-center whitespace-nowrap font-bold no-print">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="laporanTableBody" class="divide-y divide-slate-100 text-xs">
+                        <!-- Baris data dirender lewat JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tampilan Kartu Ringkas (Mobile < md) -->
+            <div id="laporanMobileCards" class="md:hidden divide-y divide-slate-200/70 p-2.5 space-y-2.5 no-print">
+                <!-- Kartu data dirender lewat JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-12 px-4 text-center">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mb-3 shadow-inner">
+                    <i class="fa-regular fa-folder-open text-2xl"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-700">Belum ada data laporan</h3>
+                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Tidak ditemukan catatan pengawasan KTA & TTA pada periode atau kata kunci yang dipilih.</p>
+                <button onclick="openModal()" class="mt-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-md transition">
+                    <i class="fa-solid fa-plus mr-1"></i> Tambah Data Baru
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/70 backdrop-blur-sm border-t border-slate-200/80 py-3 text-center text-[11px] text-slate-500 no-print mt-auto">
+        &copy; <span id="footerYear"></span> KTA TTA PIP Sektor Sampur • Data tersimpan aman di browser Anda.
+    </footer>
+
+    <!-- Modal Form Tambah / Edit -->
+    <div id="formModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto no-print">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl my-4 sm:my-8 overflow-hidden transform transition-all">
+            <!-- Modal Header -->
+            <div class="bg-blue-800 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+                <h3 id="modalTitle" class="text-base sm:text-lg font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-file-pen"></i> Tambah Laporan Pengawasan
+                </h3>
+                <button onclick="closeModal()" class="text-blue-200 hover:text-white transition p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <form id="laporanForm" onsubmit="saveLaporan(event)" class="p-4 sm:p-6 max-h-[82vh] overflow-y-auto space-y-5 sm:space-y-6">
+                <input type="hidden" id="editId">
+
+                <!-- Periode -->
+                <div id="sectionPeriode" class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Periode Laporan</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Bulan <span class="text-red-500">*</span></label>
+                            <select id="inputBulan" required class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                <option value="01">Januari</option>
+                                <option value="02">Februari</option>
+                                <option value="03">Maret</option>
+                                <option value="04">April</option>
+                                <option value="05">Mei</option>
+                                <option value="06">Juni</option>
+                                <option value="07">Juli</option>
+                                <option value="08">Agustus</option>
+                                <option value="09">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Tahun <span class="text-red-500">*</span></label>
+                            <input type="number" id="inputTahun" required min="2020" max="2035" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian 1: Temuan -->
+                <div id="sectionTemuan" class="border border-blue-100 bg-blue-50/40 p-4 rounded-xl space-y-4">
+                    <h4 class="text-xs font-bold text-blue-700 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i> Bagian Temuan
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal <span class="text-red-500">*</span></label>
+                            <input type="date" id="inputTanggal" required class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Nama PJP <span class="text-red-500">*</span></label>
+                            <input type="text" id="inputNamaPJP" required placeholder="Nama PJP" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">No. PIP</label>
+                            <input type="text" id="inputNoPIP" placeholder="Contoh: PIP-SMP-001" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Temuan <span class="text-red-500">*</span></label>
+                            <select id="inputJenisTemuan" required class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                <option value="KTA">KTA (Kondisi Tidak Aman)</option>
+                                <option value="TTA">TTA (Tindakan Tidak Aman)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Pelapor <span class="text-red-500">*</span></label>
+                            <input type="text" id="inputPelapor" required placeholder="Nama pelapor" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Temuan <span class="text-red-500">*</span></label>
+                        <textarea id="inputTemuan" required rows="3" placeholder="Jelaskan temuan KTA atau TTA secara singkat dan jelas..." class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Eviden (Foto Temuan)</label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <!-- Input tersembunyi untuk Kamera -->
+                            <input type="file" id="inputEvidenTemuanCamera" accept="image/*" capture="environment" onchange="previewImage(this, 'previewTemuan', 'clearTemuanBtn')" class="hidden">
+                            <!-- Input tersembunyi untuk File / Galeri -->
+                            <input type="file" id="inputEvidenTemuan" accept="image/*" onchange="previewImage(this, 'previewTemuan', 'clearTemuanBtn')" class="hidden">
+
+                            <button type="button" onclick="document.getElementById('inputEvidenTemuanCamera').click()" title="Ambil dari Kamera" aria-label="Ambil dari Kamera" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">
+                                <i class="fa-solid fa-camera text-base"></i>
+                            </button>
+                            <button type="button" onclick="document.getElementById('inputEvidenTemuan').click()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-100 text-blue-700 hover:bg-blue-200 transition border border-blue-200">
+                                <i class="fa-solid fa-folder-open"></i> Pilih dari File
+                            </button>
+                            <button type="button" id="clearTemuanBtn" onclick="clearImage('inputEvidenTemuan', 'previewTemuan', 'clearTemuanBtn', 'temuan')" class="hidden text-xs text-red-600 hover:underline whitespace-nowrap ml-1">
+                                <i class="fa-solid fa-trash"></i> Hapus Foto
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <img id="previewTemuan" src="" alt="Preview Temuan" class="hidden h-28 w-auto rounded-lg border border-slate-300 object-cover shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian 2: Tindak Lanjut -->
+                <div id="sectionTindakLanjut" class="hidden border border-emerald-200 bg-emerald-50/40 p-4 rounded-xl space-y-4">
+                    <h4 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Bagian Tindak Lanjut
+                    </h4>
+                    <div id="ringkasanTemuanTL" class="hidden bg-white p-3 rounded-lg border border-emerald-200 text-xs space-y-1">
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-emerald-800 font-semibold">
+                            <span>No. PIP: <span id="refNoPIP" class="font-mono font-bold">-</span></span>
+                            <span>PJP: <span id="refNamaPJP">-</span></span>
+                            <span>Jenis: <span id="refJenis">-</span></span>
+                        </div>
+                        <p class="text-slate-600">Temuan: <span id="refTemuan" class="text-slate-800">-</span></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Nama PIC</label>
+                        <input type="text" id="inputNamaPIPTL" placeholder="Nama PIC yang menindaklanjuti" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Tindak Lanjut</label>
+                        <textarea id="inputTindakLanjut" rows="3" placeholder="Jelaskan tindakan perbaikan atau penyelesaian yang telah dilakukan..." class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal (Tindak Lanjut)</label>
+                        <input type="date" id="inputTanggalTL" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Eviden (Foto Tindak Lanjut)</label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <!-- Input tersembunyi untuk Kamera -->
+                            <input type="file" id="inputEvidenTLCamera" accept="image/*" capture="environment" onchange="previewImage(this, 'previewTL', 'clearTLBtn')" class="hidden">
+                            <!-- Input tersembunyi untuk File / Galeri -->
+                            <input type="file" id="inputEvidenTL" accept="image/*" onchange="previewImage(this, 'previewTL', 'clearTLBtn')" class="hidden">
+
+                            <button type="button" onclick="document.getElementById('inputEvidenTLCamera').click()" title="Ambil dari Kamera" aria-label="Ambil dari Kamera" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+                                <i class="fa-solid fa-camera text-base"></i>
+                            </button>
+                            <button type="button" onclick="document.getElementById('inputEvidenTL').click()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition border border-emerald-200">
+                                <i class="fa-solid fa-folder-open"></i> Pilih dari File
+                            </button>
+                            <button type="button" id="clearTLBtn" onclick="clearImage('inputEvidenTL', 'previewTL', 'clearTLBtn', 'tl')" class="hidden text-xs text-red-600 hover:underline whitespace-nowrap ml-1">
+                                <i class="fa-solid fa-trash"></i> Hapus Foto
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <img id="previewTL" src="" alt="Preview Tindak Lanjut" class="hidden h-28 w-auto rounded-lg border border-slate-300 object-cover shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-end gap-3 pt-2 border-t border-slate-200">
+                    <button type="button" onclick="closeModal()" class="px-5 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Laporan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox Foto -->
+    <div id="imageModal" onclick="closeImageModal()" class="fixed inset-0 bg-slate-900/85 z-50 hidden flex items-center justify-center p-4 no-print cursor-zoom-out">
+        <div class="relative max-w-4xl max-h-[90vh]" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="absolute -top-10 right-0 text-white hover:text-slate-300 text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Foto Eviden" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain bg-white">
+            <p id="lightboxCaption" class="text-white text-center text-sm mt-3 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="deleteModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">Hapus Laporan?</h3>
+            <p class="text-sm text-slate-500 mt-1">Data yang dihapus tidak dapat dikembalikan lagi.</p>
+            <div class="flex justify-center gap-3 mt-6">
+                <button onclick="closeDeleteModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Batal</button>
+                <button id="confirmDeleteBtn" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login Admin -->
+    <div id="loginModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200">
+            <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-cyan-600 text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield"></i> Login Admin
+                </h3>
+                <button type="button" onclick="closeLoginModal()" class="text-blue-100 hover:text-white transition p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="loginForm" onsubmit="submitLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username" class="w-full border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password" class="w-full border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+                </div>
+                <p id="loginError" class="hidden text-xs text-red-600 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    Username atau password salah!
+                </p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl shadow-md transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white text-sm px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 no-print">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">Berhasil disimpan!</span>
+    </div>
+
+    <script>
+        // Nama bulan dalam Bahasa Indonesia
+        const NAMA_BULAN = {
+            "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+            "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+            "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+        };
+
+        const STORAGE_KEY = 'laporan_pengawasan_pip_data';
+        const THEME_KEY = 'laporan_pengawasan_pip_theme';
+        const AUTH_KEY = 'laporan_pengawasan_pip_admin';
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = '123';
+        let laporanData = [];
+        let tempImgTemuan = '';
+        let tempImgTL = '';
+        let deleteTargetId = null;
+
+        // Cek & perbarui tampilan status Login Admin
+        function updateAdminUI() {
+            const isLoggedIn = localStorage.getItem(AUTH_KEY) === 'true';
+            const dot = document.getElementById('adminStatusDot');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const printBtn = document.getElementById('printBtn');
+            const logoBtn = document.getElementById('logoLoginBtn');
+            if (dot) dot.classList.toggle('hidden', !isLoggedIn);
+            if (logoutBtn) logoutBtn.classList.toggle('hidden', !isLoggedIn);
+            if (printBtn) printBtn.classList.toggle('hidden', !isLoggedIn);
+            if (logoBtn) {
+                logoBtn.title = isLoggedIn ? 'Admin sudah login' : 'Klik untuk Login Admin';
+            }
+        }
+
+        function handleLogoClick() {
+            if (localStorage.getItem(AUTH_KEY) === 'true') {
+                showToast('Anda sudah login sebagai Admin.');
+                return;
+            }
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('loginUsername').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function submitLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUsername').value.trim();
+            const pass = document.getElementById('loginPassword').value;
+            const errEl = document.getElementById('loginError');
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                localStorage.setItem(AUTH_KEY, 'true');
+                errEl.classList.add('hidden');
+                closeLoginModal();
+                updateAdminUI();
+                renderTable();
+                showToast('Login Admin berhasil!');
+            } else {
+                errEl.classList.remove('hidden');
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem(AUTH_KEY);
+            updateAdminUI();
+            renderTable();
+            showToast('Berhasil logout dari akun Admin.');
+        }
+
+        // Terapkan tema terang/gelap
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (icon && label) {
+                icon.className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon';
+                label.textContent = isDark ? 'Terang' : 'Gelap';
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const nextTheme = isDark ? 'light' : 'dark';
+            localStorage.setItem(THEME_KEY, nextTheme);
+            applyTheme(nextTheme);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+            applyTheme(savedTheme);
+
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonth = String(now.getMonth() + 1).padStart(2, '0');
+
+            document.getElementById('footerYear').textContent = currentYear;
+
+            // Populate Tahun dropdown (5 tahun ke belakang s/d 2 tahun ke depan)
+            const filterTahun = document.getElementById('filterTahun');
+            filterTahun.innerHTML = `<option value="ALL">Semua Tahun</option>`;
+            for (let y = currentYear + 2; y >= currentYear - 5; y--) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                filterTahun.appendChild(opt);
+            }
+
+            // Set default filter ke bulan & tahun saat ini
+            document.getElementById('filterBulan').value = currentMonth;
+            document.getElementById('filterTahun').value = currentYear;
+
+            updateAdminUI();
+            loadData();
+            populatePJPFilter();
+            renderTable();
+        });
+
+        // Muat data laporan (dari Google Sheets jika di Apps Script, fallback ke localStorage)
+        function loadData() {
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function(data) {
+                        if (Array.isArray(data)) {
+                            laporanData = data;
+                            saveDataToStorage();
+                            populatePJPFilter();
+                            renderTable();
+                        }
+                    })
+                    .withFailureHandler(function(err) {
+                        showToast('Gagal memuat dari Spreadsheet: ' + (err.message || err), 'error');
+                        loadFromLocalStorage_();
+                        populatePJPFilter();
+                        renderTable();
+                    })
+                    .getLaporan();
+                return;
+            }
+            loadFromLocalStorage_();
+        }
+
+        function loadFromLocalStorage_() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                laporanData = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(laporanData)) {
+                    laporanData = [];
+                }
+            } catch (e) {
+                laporanData = [];
+                showToast('Gagal memuat data tersimpan.', 'error');
+            }
+        }
+
+        function saveDataToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(laporanData));
+            } catch (e) {
+                showToast('Penyimpanan penuh! Gunakan foto berukuran lebih kecil.', 'error');
+            }
+        }
+
+        // Mengisi dropdown filter Nama PJP secara otomatis dari data yang ada
+        function populatePJPFilter() {
+            const filterPJP = document.getElementById('filterPJP');
+            if (!filterPJP) return;
+            const currentVal = filterPJP.value || 'ALL';
+            const pjpSet = new Set();
+
+            laporanData.forEach(item => {
+                if (item.namaPJP && item.namaPJP.trim() !== '') {
+                    pjpSet.add(item.namaPJP.trim());
+                }
+            });
+
+            filterPJP.innerHTML = '<option value="ALL">Semua PJP</option>';
+            Array.from(pjpSet).sort().forEach(pjp => {
+                const opt = document.createElement('option');
+                opt.value = pjp;
+                opt.textContent = pjp;
+                filterPJP.appendChild(opt);
+            });
+
+            filterPJP.value = pjpSet.has(currentVal) ? currentVal : 'ALL';
+        }
+
+        // Format tanggal YYYY-MM-DD menjadi DD/MM/YYYY
+        function formatTanggal(dateStr) {
+            if (!dateStr) return '-';
+            const [y, m, d] = dateStr.split('-');
+            if (!y || !m || !d) return dateStr;
+            return `${d}/${m}/${y}`;
+        }
+
+        // Render Tabel Laporan berdasarkan filter & pencarian
+        function renderTable() {
+            const bulan = document.getElementById('filterBulan').value;
+            const tahun = document.getElementById('filterTahun').value;
+            const pjp = document.getElementById('filterPJP').value;
+            const statusTL = document.getElementById('filterStatusTL').value;
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            // Update judul untuk cetak (print)
+            const labelBulan = bulan === 'ALL' ? 'SEMUA BULAN' : NAMA_BULAN[bulan].toUpperCase();
+            const labelTahun = tahun === 'ALL' ? 'SEMUA TAHUN' : tahun;
+            const labelPJP = pjp === 'ALL' ? '' : ` | PJP: ${pjp.toUpperCase()}`;
+            const labelStatus = statusTL === 'SUDAH' ? ' | SUDAH DITINDAKLANJUTI' : (statusTL === 'BELUM' ? ' | BELUM DITINDAKLANJUTI' : '');
+            document.getElementById('printPeriodTitle').textContent = `PERIODE: ${labelBulan} ${labelTahun}${labelPJP}${labelStatus}`;
+
+            const filtered = laporanData.filter(item => {
+                const matchBulan = bulan === 'ALL' || item.bulan === bulan;
+                const matchTahun = tahun === 'ALL' || item.tahun === tahun;
+                const matchPJP = pjp === 'ALL' || (item.namaPJP || '').trim() === pjp;
+                const sudahTL = item.tindakLanjut && item.tindakLanjut.trim() !== '';
+                const matchStatus = statusTL === 'ALL' || (statusTL === 'SUDAH' && sudahTL) || (statusTL === 'BELUM' && !sudahTL);
+                const matchSearch = !search ||
+                    (item.namaPJP && item.namaPJP.toLowerCase().includes(search)) ||
+                    (item.noPIP && item.noPIP.toLowerCase().includes(search)) ||
+                    (item.namaPIPTL && item.namaPIPTL.toLowerCase().includes(search)) ||
+                    (item.jenisTemuan && item.jenisTemuan.toLowerCase().includes(search)) ||
+                    item.temuan.toLowerCase().includes(search) ||
+                    item.pelapor.toLowerCase().includes(search) ||
+                    (item.tindakLanjut && item.tindakLanjut.toLowerCase().includes(search));
+                return matchBulan && matchTahun && matchPJP && matchStatus && matchSearch;
+            });
+
+            // Update statistik
+            const total = filtered.length;
+            const selesai = filtered.filter(i => i.tindakLanjut && i.tindakLanjut.trim() !== '').length;
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statSelesai').textContent = selesai;
+            document.getElementById('statProses').textContent = total - selesai;
+
+            const tbody = document.getElementById('laporanTableBody');
+            const mobileCards = document.getElementById('laporanMobileCards');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+            if (mobileCards) mobileCards.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-blue-50/40 transition-colors';
+
+                const imgTemuanHtml = item.evidenTemuan
+                    ? `<img src="${item.evidenTemuan}" onclick="openImageModal('${item.evidenTemuan}', 'Eviden Temuan')" class="eviden-thumb h-11 w-11 object-cover rounded-md border border-slate-200 mx-auto cursor-zoom-in hover:opacity-80 transition shadow-sm" alt="Eviden Temuan">`
+                    : `<span class="text-[11px] text-slate-400 italic">-</span>`;
+
+                const sudahTL = item.tindakLanjut && item.tindakLanjut.trim() !== '';
+                const tlBtnClass = sudahTL
+                    ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border-emerald-200'
+                    : 'text-red-700 bg-red-50 hover:bg-red-100 border-red-200';
+                const tlBtnIcon = sudahTL ? 'fa-check-double' : 'fa-circle-exclamation';
+
+                const jenisBadge = item.jenisTemuan === 'TTA'
+                    ? '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">TTA</span>'
+                    : (item.jenisTemuan === 'KTA'
+                        ? '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700 border border-orange-200">KTA</span>'
+                        : '<span class="text-slate-400 italic">-</span>');
+
+                const isAdmin = localStorage.getItem(AUTH_KEY) === 'true';
+                const deleteBtnHtml = isAdmin
+                    ? `<button onclick="askDelete('${item.id}')" title="Hapus" class="p-1.5 text-red-600 hover:bg-red-50 rounded-md transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>`
+                    : '';
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-2 text-center font-medium text-slate-500 align-top whitespace-nowrap">${index + 1}</td>
+                    <td class="py-2.5 px-2.5 align-top whitespace-nowrap text-slate-600">${formatTanggal(item.tanggal)}</td>
+                    <td class="py-2.5 px-2.5 align-top text-slate-800 font-medium whitespace-nowrap">${item.namaPJP ? escapeHtml(item.namaPJP) : '<span class="text-slate-400 italic font-normal">-</span>'}</td>
+                    <td class="py-2.5 px-2.5 align-top text-slate-700 font-mono text-[11px] whitespace-nowrap">${item.noPIP ? escapeHtml(item.noPIP) : '<span class="text-slate-400 italic font-sans">-</span>'}</td>
+                    <td class="py-2.5 px-2 align-top text-center whitespace-nowrap">${jenisBadge}</td>
+                    <td class="py-2.5 px-3 align-top break-words">
+                        <p class="text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(item.temuan)}</p>
+                        <span class="inline-block mt-1 text-[10px] text-slate-400 no-print">${NAMA_BULAN[item.bulan]} ${item.tahun}</span>
+                    </td>
+                    <td class="py-2.5 px-2 align-top text-center whitespace-nowrap">${imgTemuanHtml}</td>
+                    <td class="py-2.5 px-2.5 align-top text-slate-700 font-medium whitespace-nowrap">${escapeHtml(item.pelapor)}</td>
+                    <td class="py-2.5 px-2.5 align-top text-center align-top no-print whitespace-nowrap">
+                        <div class="flex items-center justify-center gap-1">
+                            <button onclick="openTindakLanjut('${item.id}')" title="${sudahTL ? 'Tindak Lanjut (Sudah Diisi)' : 'Tindak Lanjut (Belum Diisi)'}" class="px-2 py-1 text-[11px] font-semibold ${tlBtnClass} border rounded-md transition flex items-center gap-1 whitespace-nowrap">
+                                <i class="fa-solid ${tlBtnIcon} text-[10px]"></i>
+                                <span class="hidden sm:inline">Tindak Lanjut</span>
+                            </button>
+                            <button onclick="editLaporan('${item.id}')" title="Edit" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            ${deleteBtnHtml}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Render Kartu Ringkas untuk Mobile
+                if (mobileCards) {
+                    const card = document.createElement('div');
+                    card.className = 'mobile-report-card rounded-xl border p-3 shadow-sm space-y-2';
+
+                    const mobileImgHtml = item.evidenTemuan
+                        ? `<img src="${item.evidenTemuan}" onclick="openImageModal('${item.evidenTemuan}', 'Eviden Temuan')" class="h-14 w-14 shrink-0 object-cover rounded-lg border border-slate-300 cursor-zoom-in shadow-sm" alt="Eviden Temuan">`
+                        : '';
+
+                    const mobileDeleteHtml = isAdmin
+                        ? `<button onclick="askDelete('${item.id}')" title="Hapus" class="px-2.5 py-1.5 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg active:scale-95 transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>`
+                        : '';
+
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200/80 text-slate-700 text-[10px] font-bold shrink-0">${index + 1}</span>
+                                <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">${formatTanggal(item.tanggal)}</span>
+                                ${item.noPIP ? `<span class="text-[10px] font-mono text-slate-500 truncate">• ${escapeHtml(item.noPIP)}</span>` : ''}
+                            </div>
+                            <div class="shrink-0">${jenisBadge}</div>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="text-xs font-bold text-slate-800 truncate">
+                                    ${item.namaPJP ? escapeHtml(item.namaPJP) : '<span class="text-slate-400 italic font-normal">Tanpa PJP</span>'}
+                                </div>
+                                <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.temuan)}</p>
+                            </div>
+                            ${mobileImgHtml}
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70">
+                            <span class="text-[11px] text-slate-500 truncate">
+                                <i class="fa-solid fa-user text-[9px] mr-1"></i>${escapeHtml(item.pelapor)}
+                            </span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="openTindakLanjut('${item.id}')" class="px-2.5 py-1.5 text-[11px] font-semibold ${tlBtnClass} border rounded-lg transition flex items-center gap-1 active:scale-95">
+                                    <i class="fa-solid ${tlBtnIcon} text-[10px]"></i>
+                                    <span>${sudahTL ? 'TL ✓' : 'TL'}</span>
+                                </button>
+                                <button onclick="editLaporan('${item.id}')" title="Edit" class="px-2.5 py-1.5 text-xs text-blue-600 bg-blue-50 border border-blue-200 rounded-lg active:scale-95 transition">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                ${mobileDeleteHtml}
+                            </div>
+                        </div>
+                    `;
+                    mobileCards.appendChild(card);
+                }
+            });
+        }
+
+        // Escape HTML untuk mencegah XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Buka Modal Form
+        function openModal() {
+            document.getElementById('laporanForm').reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-file-pen"></i> Tambah Laporan Pengawasan';
+            document.getElementById('sectionPeriode').classList.remove('hidden');
+            document.getElementById('sectionTemuan').classList.remove('hidden');
+            document.getElementById('sectionTindakLanjut').classList.add('hidden');
+
+            tempImgTemuan = '';
+            tempImgTL = '';
+            hidePreview('previewTemuan', 'clearTemuanBtn');
+            hidePreview('previewTL', 'clearTLBtn');
+
+            const now = new Date();
+            const currentMonth = document.getElementById('filterBulan').value;
+            const currentYear = document.getElementById('filterTahun').value;
+
+            document.getElementById('inputBulan').value = currentMonth !== 'ALL' ? currentMonth : String(now.getMonth() + 1).padStart(2, '0');
+            document.getElementById('inputTahun').value = currentYear !== 'ALL' ? currentYear : now.getFullYear();
+            document.getElementById('inputTanggal').value = now.toISOString().split('T')[0];
+
+            document.getElementById('formModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('formModal').classList.add('hidden');
+        }
+
+        // Preview dan kompres gambar agar hemat ruang di localStorage
+        function previewImage(input, previewId, clearBtnId) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 800; // Maksimal 800px agar ringan
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+
+                    const previewEl = document.getElementById(previewId);
+                    previewEl.src = compressedDataUrl;
+                    previewEl.classList.remove('hidden');
+                    document.getElementById(clearBtnId).classList.remove('hidden');
+
+                    if (previewId === 'previewTemuan') {
+                        tempImgTemuan = compressedDataUrl;
+                    } else {
+                        tempImgTL = compressedDataUrl;
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage(inputId, previewId, clearBtnId, type) {
+            document.getElementById(inputId).value = '';
+            if (type === 'temuan') {
+                const camInput = document.getElementById('inputEvidenTemuanCamera');
+                if (camInput) camInput.value = '';
+                tempImgTemuan = '';
+            }
+            if (type === 'tl') {
+                const camTLInput = document.getElementById('inputEvidenTLCamera');
+                if (camTLInput) camTLInput.value = '';
+                tempImgTL = '';
+            }
+            hidePreview(previewId, clearBtnId);
+        }
+
+        function hidePreview(previewId, clearBtnId) {
+            const el = document.getElementById(previewId);
+            el.src = '';
+            el.classList.add('hidden');
+            document.getElementById(clearBtnId).classList.add('hidden');
+        }
+
+        // Simpan Data (Tambah / Edit)
+        function saveLaporan(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editId').value;
+
+            const record = {
+                id: editId || 'pip-' + Date.now(),
+                bulan: document.getElementById('inputBulan').value,
+                tahun: document.getElementById('inputTahun').value,
+                tanggal: document.getElementById('inputTanggal').value,
+                namaPJP: document.getElementById('inputNamaPJP').value.trim(),
+                noPIP: document.getElementById('inputNoPIP').value.trim(),
+                jenisTemuan: document.getElementById('inputJenisTemuan').value,
+                temuan: document.getElementById('inputTemuan').value.trim(),
+                evidenTemuan: tempImgTemuan,
+                pelapor: document.getElementById('inputPelapor').value.trim(),
+                namaPIPTL: document.getElementById('inputNamaPIPTL').value.trim(),
+                tindakLanjut: document.getElementById('inputTindakLanjut').value.trim(),
+                tanggalTL: document.getElementById('inputTanggalTL').value,
+                evidenTL: tempImgTL
+            };
+
+            if (editId) {
+                const idx = laporanData.findIndex(item => item.id === editId);
+                if (idx !== -1) {
+                    laporanData[idx] = record;
+                }
+                showToast('Laporan berhasil diperbarui!');
+            } else {
+                laporanData.unshift(record);
+                showToast('Laporan baru berhasil ditambahkan!');
+            }
+
+            // Sinkronkan filter ke bulan/tahun data yang disimpan agar langsung terlihat
+            document.getElementById('filterBulan').value = record.bulan;
+            document.getElementById('filterTahun').value = record.tahun;
+
+            saveDataToStorage();
+            populatePJPFilter();
+            closeModal();
+            renderTable();
+
+            // Sinkronkan ke Google Sheets jika berjalan di Google Apps Script Web App
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function() {
+                        showToast('Data tersimpan di Google Sheets!');
+                    })
+                    .withFailureHandler(function(err) {
+                        showToast('Gagal menyimpan ke Spreadsheet: ' + (err.message || err), 'error');
+                    })
+                    .saveLaporan(record);
+            }
+        }
+
+        // Edit Laporan
+        function editLaporan(id, showTL = false) {
+            const item = laporanData.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('editId').value = item.id;
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Edit Laporan Pengawasan';
+
+            const sectionPeriode = document.getElementById('sectionPeriode');
+            const sectionTemuan = document.getElementById('sectionTemuan');
+            const sectionTL = document.getElementById('sectionTindakLanjut');
+            if (showTL) {
+                sectionPeriode.classList.add('hidden');
+                sectionTemuan.classList.add('hidden');
+                sectionTL.classList.remove('hidden');
+            } else {
+                sectionPeriode.classList.remove('hidden');
+                sectionTemuan.classList.remove('hidden');
+                sectionTL.classList.add('hidden');
+            }
+
+            document.getElementById('inputBulan').value = item.bulan;
+            document.getElementById('inputTahun').value = item.tahun;
+            document.getElementById('inputTanggal').value = item.tanggal;
+            document.getElementById('inputNamaPJP').value = item.namaPJP || '';
+            document.getElementById('inputNoPIP').value = item.noPIP || '';
+            document.getElementById('inputJenisTemuan').value = item.jenisTemuan || 'KTA';
+            document.getElementById('inputTemuan').value = item.temuan;
+            document.getElementById('inputPelapor').value = item.pelapor;
+            document.getElementById('inputNamaPIPTL').value = item.namaPIPTL || '';
+            document.getElementById('inputTindakLanjut').value = item.tindakLanjut || '';
+            document.getElementById('inputTanggalTL').value = item.tanggalTL || '';
+
+            document.getElementById('inputEvidenTemuan').value = '';
+            const camTemuan = document.getElementById('inputEvidenTemuanCamera');
+            if (camTemuan) camTemuan.value = '';
+            document.getElementById('inputEvidenTL').value = '';
+            const camTL = document.getElementById('inputEvidenTLCamera');
+            if (camTL) camTL.value = '';
+
+            tempImgTemuan = item.evidenTemuan || '';
+            tempImgTL = item.evidenTL || '';
+
+            if (tempImgTemuan) {
+                const prevT = document.getElementById('previewTemuan');
+                prevT.src = tempImgTemuan;
+                prevT.classList.remove('hidden');
+                document.getElementById('clearTemuanBtn').classList.remove('hidden');
+            } else {
+                hidePreview('previewTemuan', 'clearTemuanBtn');
+            }
+
+            if (tempImgTL) {
+                const prevTL = document.getElementById('previewTL');
+                prevTL.src = tempImgTL;
+                prevTL.classList.remove('hidden');
+                document.getElementById('clearTLBtn').classList.remove('hidden');
+            } else {
+                hidePreview('previewTL', 'clearTLBtn');
+            }
+
+            document.getElementById('formModal').classList.remove('hidden');
+        }
+
+        // Buka Form Fokus ke Tindak Lanjut
+        function openTindakLanjut(id) {
+            const item = laporanData.find(i => i.id === id);
+            if (!item) return;
+
+            editLaporan(id, true);
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-check-double"></i> Input Tindak Lanjut';
+
+            // Tampilkan ringkasan temuan sebagai referensi
+            const refBox = document.getElementById('ringkasanTemuanTL');
+            if (refBox) {
+                document.getElementById('refNoPIP').textContent = item.noPIP || '-';
+                document.getElementById('refNamaPJP').textContent = item.namaPJP || '-';
+                document.getElementById('refJenis').textContent = item.jenisTemuan || '-';
+                document.getElementById('refTemuan').textContent = item.temuan || '-';
+                refBox.classList.remove('hidden');
+            }
+
+            const tlInput = document.getElementById('inputTindakLanjut');
+            const tlDateInput = document.getElementById('inputTanggalTL');
+            if (tlDateInput && !tlDateInput.value) {
+                tlDateInput.value = new Date().toISOString().split('T')[0];
+            }
+            if (tlInput) {
+                setTimeout(() => tlInput.focus(), 100);
+            }
+        }
+
+        // Hapus Laporan (Khusus Admin)
+        function askDelete(id) {
+            if (localStorage.getItem(AUTH_KEY) !== 'true') {
+                showToast('Hanya Admin yang dapat menghapus laporan!', 'error');
+                return;
+            }
+            deleteTargetId = id;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+            if (localStorage.getItem(AUTH_KEY) !== 'true') {
+                closeDeleteModal();
+                showToast('Akses ditolak. Hanya Admin yang dapat menghapus laporan!', 'error');
+                return;
+            }
+            if (!deleteTargetId) return;
+            const targetId = deleteTargetId;
+            laporanData = laporanData.filter(item => item.id !== targetId);
+            saveDataToStorage();
+            populatePJPFilter();
+            closeDeleteModal();
+            renderTable();
+            showToast('Laporan berhasil dihapus.');
+
+            // Hapus juga dari Google Sheets jika berjalan di Google Apps Script Web App
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function() {
+                        showToast('Data dihapus dari Google Sheets!');
+                    })
+                    .withFailureHandler(function(err) {
+                        showToast('Gagal menghapus di Spreadsheet: ' + (err.message || err), 'error');
+                    })
+                    .deleteLaporan(targetId);
+            }
+        });
+
+        // Lightbox Foto
+        function openImageModal(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            document.getElementById('imageModal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+
+        // Fungsi Cetak / Export PDF (mendukung jendela baru agar tetap berjalan di iframe/preview)
+        function cetakLaporan() {
+            const bulan = document.getElementById('filterBulan').value;
+            const tahun = document.getElementById('filterTahun').value;
+            const pjp = document.getElementById('filterPJP').value;
+            const statusTL = document.getElementById('filterStatusTL').value;
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const labelBulan = bulan === 'ALL' ? 'SEMUA BULAN' : NAMA_BULAN[bulan].toUpperCase();
+            const labelTahun = tahun === 'ALL' ? 'SEMUA TAHUN' : tahun;
+            const labelPJP = pjp === 'ALL' ? '' : ` | PJP: ${pjp.toUpperCase()}`;
+            const labelStatus = statusTL === 'SUDAH' ? ' | SUDAH DITINDAKLANJUTI' : (statusTL === 'BELUM' ? ' | BELUM DITINDAKLANJUTI' : '');
+            const periodeText = `PERIODE: ${labelBulan} ${labelTahun}${labelPJP}${labelStatus}`;
+
+            const filtered = laporanData.filter(item => {
+                const matchBulan = bulan === 'ALL' || item.bulan === bulan;
+                const matchTahun = tahun === 'ALL' || item.tahun === tahun;
+                const matchPJP = pjp === 'ALL' || (item.namaPJP || '').trim() === pjp;
+                const sudahTL = item.tindakLanjut && item.tindakLanjut.trim() !== '';
+                const matchStatus = statusTL === 'ALL' || (statusTL === 'SUDAH' && sudahTL) || (statusTL === 'BELUM' && !sudahTL);
+                const matchSearch = !search ||
+                    (item.namaPJP && item.namaPJP.toLowerCase().includes(search)) ||
+                    (item.noPIP && item.noPIP.toLowerCase().includes(search)) ||
+                    (item.namaPIPTL && item.namaPIPTL.toLowerCase().includes(search)) ||
+                    (item.jenisTemuan && item.jenisTemuan.toLowerCase().includes(search)) ||
+                    item.temuan.toLowerCase().includes(search) ||
+                    item.pelapor.toLowerCase().includes(search) ||
+                    (item.tindakLanjut && item.tindakLanjut.toLowerCase().includes(search));
+                return matchBulan && matchTahun && matchPJP && matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                showToast('Tidak ada data untuk dicetak pada filter ini.', 'error');
+                return;
+            }
+
+            let rowsHtml = '';
+            const totalPrint = filtered.length;
+            const selesaiPrint = filtered.filter(i => i.tindakLanjut && i.tindakLanjut.trim() !== '').length;
+            const belumPrint = totalPrint - selesaiPrint;
+            const waktuCetak = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+
+            filtered.forEach((item, index) => {
+                const imgTemuan = item.evidenTemuan
+                    ? `<img src="${item.evidenTemuan}" class="eviden-img" />`
+                    : '<span class="muted">-</span>';
+
+                const hasTL = item.tindakLanjut && item.tindakLanjut.trim() !== '';
+                const imgTL = item.evidenTL
+                    ? `<img src="${item.evidenTL}" class="eviden-img" />`
+                    : '<span class="muted">-</span>';
+
+                const jenisBadge = item.jenisTemuan === 'TTA'
+                    ? '<span class="badge badge-tta">TTA</span>'
+                    : (item.jenisTemuan === 'KTA'
+                        ? '<span class="badge badge-kta">KTA</span>'
+                        : '<span class="muted">-</span>');
+
+                const statusBadge = hasTL
+                    ? '<span class="badge badge-sudah">SUDAH</span>'
+                    : '<span class="badge badge-belum">BELUM</span>';
+
+                rowsHtml += `
+                    <tr>
+                        <td class="text-center font-semibold muted">${index + 1}</td>
+                        <td class="nowrap">${formatTanggal(item.tanggal)}</td>
+                        <td class="font-semibold">${item.namaPJP ? escapeHtml(item.namaPJP) : '-'}</td>
+                        <td class="mono">${item.noPIP ? escapeHtml(item.noPIP) : '-'}</td>
+                        <td class="text-center">${jenisBadge}</td>
+                        <td>${escapeHtml(item.temuan).replace(/\n/g, '<br>')}</td>
+                        <td class="text-center">${imgTemuan}</td>
+                        <td>${escapeHtml(item.pelapor)}</td>
+                        <td>${hasTL ? escapeHtml(item.tindakLanjut).replace(/\n/g, '<br>') : '<span class="belum-text">Belum ditindaklanjuti</span>'}</td>
+                        <td class="nowrap text-center">${item.tanggalTL ? formatTanggal(item.tanggalTL) : '-'}</td>
+                        <td class="text-center">${imgTL}</td>
+                        <td class="font-semibold">${item.namaPIPTL ? escapeHtml(item.namaPIPTL) : '-'}</td>
+                        <td class="text-center">${statusBadge}</td>
+                    </tr>
+                `;
+            });
+
+            const printHtml = `
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Laporan KTA & TTA PIP Sektor Sampur - ${labelBulan} ${labelTahun}</title>
+                    <style>
+                        * { box-sizing: border-box; }
+                        body {
+                            font-family: 'Segoe UI', Arial, sans-serif;
+                            color: #1e293b;
+                            background: #f8fafc;
+                            margin: 0;
+                            padding: 14px;
+                            font-size: 9.5px;
+                            -webkit-print-color-adjust: exact !important;
+                            print-color-adjust: exact !important;
+                        }
+                        .report-card {
+                            background: #ffffff;
+                            border-radius: 12px;
+                            overflow: hidden;
+                            border: 1px solid #cbd5e1;
+                            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+                        }
+                        .header {
+                            background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0891b2 100%);
+                            color: #ffffff;
+                            padding: 16px 20px;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            gap: 16px;
+                        }
+                        .header-text h2 {
+                            margin: 0;
+                            font-size: 13.5px;
+                            font-weight: 800;
+                            letter-spacing: 0.3px;
+                            text-transform: uppercase;
+                        }
+                        .header-text p {
+                            margin: 5px 0 0;
+                            font-size: 9.5px;
+                            color: #e0f2fe;
+                            font-weight: 600;
+                        }
+                        .header-badge {
+                            background: rgba(255, 255, 255, 0.18);
+                            border: 1px solid rgba(255, 255, 255, 0.35);
+                            border-radius: 8px;
+                            padding: 6px 12px;
+                            text-align: right;
+                            white-space: nowrap;
+                            font-size: 8.5px;
+                            color: #f0f9ff;
+                        }
+                        .header-badge strong {
+                            display: block;
+                            font-size: 10px;
+                            color: #ffffff;
+                            margin-top: 2px;
+                        }
+                        .summary-bar {
+                            display: flex;
+                            gap: 10px;
+                            padding: 10px 16px;
+                            background: #f1f5f9;
+                            border-bottom: 1px solid #e2e8f0;
+                        }
+                        .stat-box {
+                            flex: 1;
+                            padding: 7px 12px;
+                            border-radius: 8px;
+                            color: #ffffff;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            font-size: 9.5px;
+                            font-weight: 600;
+                        }
+                        .stat-total { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+                        .stat-selesai { background: linear-gradient(135deg, #059669, #0d9488); }
+                        .stat-belum { background: linear-gradient(135deg, #e11d48, #f59e0b); }
+                        .stat-box span.num {
+                            font-size: 14px;
+                            font-weight: 800;
+                            background: rgba(255, 255, 255, 0.22);
+                            padding: 1px 8px;
+                            border-radius: 6px;
+                        }
+                        .table-wrap {
+                            padding: 12px 14px 14px;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-radius: 8px;
+                            overflow: hidden;
+                        }
+                        thead th {
+                            background: linear-gradient(180deg, #1e3a8a, #1e40af);
+                            color: #ffffff;
+                            font-weight: 700;
+                            font-size: 8.5px;
+                            text-transform: uppercase;
+                            letter-spacing: 0.3px;
+                            padding: 7px 5px;
+                            border: 1px solid #1e3a8a;
+                            text-align: center;
+                        }
+                        thead th.th-tl {
+                            background: linear-gradient(180deg, #065f46, #047857);
+                            border-color: #065f46;
+                        }
+                        tbody td {
+                            border: 1px solid #cbd5e1;
+                            padding: 6px 5px;
+                            vertical-align: top;
+                            line-height: 1.35;
+                        }
+                        tbody tr:nth-child(even) {
+                            background-color: #f8fafc;
+                        }
+                        tr { page-break-inside: avoid; }
+                        .text-center { text-align: center; }
+                        .nowrap { white-space: nowrap; }
+                        .font-semibold { font-weight: 600; color: #0f172a; }
+                        .mono { font-family: Consolas, monospace; font-size: 8.5px; color: #334155; }
+                        .muted { color: #64748b; }
+                        .belum-text { color: #b91c1c; font-style: italic; font-weight: 500; }
+                        .eviden-img {
+                            max-width: 72px;
+                            max-height: 72px;
+                            object-fit: cover;
+                            border-radius: 6px;
+                            border: 1px solid #cbd5e1;
+                            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+                        }
+                        .badge {
+                            display: inline-block;
+                            padding: 2px 7px;
+                            border-radius: 999px;
+                            font-size: 8px;
+                            font-weight: 700;
+                            letter-spacing: 0.3px;
+                        }
+                        .badge-kta { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+                        .badge-tta { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+                        .badge-sudah { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
+                        .badge-belum { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+                        .footer-print {
+                            display: flex;
+                            justify-content: space-between;
+                            padding: 8px 16px 12px;
+                            font-size: 8.5px;
+                            color: #64748b;
+                            border-top: 1px dashed #cbd5e1;
+                        }
+                        @media print {
+                            body { background: #ffffff; padding: 0; }
+                            .report-card { border: none; box-shadow: none; border-radius: 0; }
+                        }
+                        @page { size: landscape; margin: 8mm; }
+                    </style>
+                </head>
+                <body>
+                    <div class="report-card">
+                        <div class="header">
+                            <div class="header-text">
+                                <h2>KTA TTA PIP Sektor Sampur</h2>
+                                <p>Laporan Pengawasan &bull; ${periodeText}</p>
+                            </div>
+                            <div class="header-badge">
+                                Tanggal Cetak
+                                <strong>${waktuCetak}</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-bar">
+                            <div class="stat-box stat-total">
+                                <span>TOTAL TEMUAN</span>
+                                <span class="num">${totalPrint}</span>
+                            </div>
+                            <div class="stat-box stat-selesai">
+                                <span>SUDAH DITINDAKLANJUTI</span>
+                                <span class="num">${selesaiPrint}</span>
+                            </div>
+                            <div class="stat-box stat-belum">
+                                <span>BELUM DITINDAKLANJUTI</span>
+                                <span class="num">${belumPrint}</span>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width:24px;">No</th>
+                                        <th style="width:60px;">Tanggal</th>
+                                        <th style="width:82px;">Nama PJP</th>
+                                        <th style="width:74px;">No. PIP</th>
+                                        <th style="width:38px;">Jenis</th>
+                                        <th>Temuan</th>
+                                        <th style="width:76px;">Eviden</th>
+                                        <th style="width:72px;">Pelapor</th>
+                                        <th class="th-tl">Tindak Lanjut</th>
+                                        <th class="th-tl" style="width:60px;">Tgl TL</th>
+                                        <th class="th-tl" style="width:76px;">Eviden TL</th>
+                                        <th class="th-tl" style="width:76px;">Nama PIC</th>
+                                        <th class="th-tl" style="width:52px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHtml}</tbody>
+                            </table>
+                        </div>
+
+                        <div class="footer-print">
+                            <span>KTA TTA PIP Sektor Sampur</span>
+                            <span>Total data ditampilkan: ${totalPrint} baris</span>
+                        </div>
+                    </div>
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() {
+                                window.print();
+                            }, 300);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            const printWindow = window.open('', '_blank', 'width=1100,height=750');
+            if (printWindow) {
+                printWindow.document.open();
+                printWindow.document.write(printHtml);
+                printWindow.document.close();
+            } else {
+                // Fallback jika pop-up diblokir browser
+                window.print();
+            }
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMsg').textContent = message;
+
+            if (type === 'error') {
+                icon.className = 'fa-solid fa-circle-exclamation text-red-400';
+            } else {
+                icon.className = 'fa-solid fa-circle-check text-emerald-400';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
